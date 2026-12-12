@@ -25,7 +25,7 @@ const posts = (await getCollection('blog')).sort(
 				<ul class="grid list-none justify-items-center gap-8 p-0 m-0 sm:grid-cols-2">
 					{
 						posts.map((post) => (
-							<li class="w-full max-w-[420px]">
+							<li class="reading-surface w-full max-w-[420px] p-3">
 								<a
 									class="group block text-inherit no-underline transition duration-200"
 									href={`/blog/${post.id}/`}

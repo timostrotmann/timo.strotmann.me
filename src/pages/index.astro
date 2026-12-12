@@ -3,7 +3,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
-import { Github, Linkedin } from 'lucide-astro';
+import { Linkedin } from 'lucide-astro';
 ---
 
 <!doctype html>
@@ -24,7 +24,7 @@ import { Github, Linkedin } from 'lucide-astro';
 				/>
 				<h1 class="m-0 text-[clamp(1.5rem,3.4vw,2.35rem)] tracking-[-0.02em]">Timo Strotmann</h1>
 				<p class="m-0 mt-[-0.15rem] text-[clamp(0.95rem,2.2vw,1.1rem)]">
-					Tech Enthusiast - Data Management Expert - Health Advocate
+					Tech Enthusiast · AI Service Engineer · Health Advocate
 				</p>
 				<div class="mt-[0.35rem] flex gap-4">
 					<a
@@ -38,12 +38,14 @@ import { Github, Linkedin } from 'lucide-astro';
 					</a>
 					<a
 						class="inline-flex h-[60px] w-[60px] items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[rgb(var(--black))] transition duration-200 ease-in-out hover:border-[rgba(var(--gray),0.4)] hover:bg-[rgba(var(--gray),0.1)] active:scale-[0.98]"
-						href="https://github.com/timostrotmann"
+						href="https://x.com/TimoStrotmann"
 						target="_blank"
 						rel="noreferrer"
 					>
-						<span class="sr-only">GitHub</span>
-						<Github class="h-[30px] w-[30px]" aria-hidden="true" />
+						<span class="sr-only">Timo Strotmann on X</span>
+						<svg class="h-[30px] w-[30px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+							<path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.487 3.24H4.299l13.312 17.403Z" />
+						</svg>
 					</a>
 				</div>
 			</section>
