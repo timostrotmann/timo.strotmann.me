@@ -18,8 +18,8 @@ const trees = [
 	<div class="stars">
 		{stars.map(({ x, y, size }) => <i style={`left:${x}%;top:${y}%;width:${size}px;height:${size}px`}></i>)}
 	</div>
-	<div class="sun"></div>
-	<div class="moon"></div>
+	<button class="sun" type="button" data-theme-toggle aria-label="Switch to dark mode"></button>
+	<button class="moon" type="button" data-theme-toggle aria-label="Switch to light mode"></button>
 	<svg class="orbiter" viewBox="0 0 170 63" aria-hidden="true" focusable="false">
 		<path d="M1 61Q71 57 128 25" fill="none" stroke="var(--alloy)" stroke-width="1" stroke-dasharray="2 6" opacity=".65" />
 		<g transform="translate(129 23) rotate(-23)">
@@ -233,10 +233,21 @@ const trees = [
 	:global(html[data-theme='dark']) .stars { transition-delay: .6s; }
 	.sun, .moon {
 		position: absolute;
-		width: clamp(42px, 6vw, 88px);
+		pointer-events: auto;
+		cursor: pointer;
+		width: clamp(44px, 6vw, 88px);
 		aspect-ratio: 1;
 		border-radius: 50%;
-		transition: transform 1.65s cubic-bezier(.45,.05,.22,1);
+		transition: transform 1.65s cubic-bezier(.45,.05,.22,1), visibility 1.65s;
+	}
+	.sun:focus-visible, .moon:focus-visible {
+		outline: 2px solid rgb(var(--black));
+		outline-offset: 5px;
+	}
+	:global(html[data-theme='dark']) .sun,
+	:global(html:not([data-theme='dark'])) .moon {
+		visibility: hidden;
+		pointer-events: none;
 	}
 	.sun {
 		top: 27%;
@@ -247,7 +258,7 @@ const trees = [
 	.moon {
 		top: 21%;
 		right: 13%;
-		width: clamp(34px, 4.8vw, 68px);
+		width: clamp(44px, 4.8vw, 68px);
 		background: radial-gradient(circle at 30% 63%, #c1ccda 0 7%, transparent 8%),
 			radial-gradient(circle at 48% 77%, #cbd4df 0 4%, transparent 5%),
 			radial-gradient(circle at 63% 28%, #ced8e2 0 10%, transparent 11%), #e3eaf0;

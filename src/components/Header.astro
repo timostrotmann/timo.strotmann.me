@@ -14,7 +14,7 @@ import { Sun, Moon } from 'lucide-astro';
 			<HeaderLink href="/about">About</HeaderLink>
 		</div>
 		<div class="header-actions">
-			<button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+			<button class="theme-toggle" id="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
 				<Sun class="theme-toggle__icon icon-sun" aria-hidden="true" />
 				<Moon class="theme-toggle__icon icon-moon" aria-hidden="true" />
 				<span class="sr-only">Toggle dark mode</span>
@@ -46,9 +46,12 @@ import { Sun, Moon } from 'lucide-astro';
 			}
 		};
 		syncToggle();
-		toggle?.addEventListener('click', () => {
+		const toggleTheme = () => {
 			const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
 			setTheme(next);
+		};
+		document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+			button.addEventListener('click', toggleTheme);
 		});
 		window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
 			if (!localStorage.getItem(storageKey)) {
