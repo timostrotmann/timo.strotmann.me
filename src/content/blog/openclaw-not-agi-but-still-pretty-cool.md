@@ -1,8 +1,9 @@
 ---
 title: 'OpenClaw - Not AGI, But Still Pretty Cool'
-description: 'What happens when you give an AI agent actual tools, persistent memory, and the ability to take action in the real world? Not artificial general intelligence, but something surprisingly useful.'
+topics: [technology]
+description: 'What happens when you give an AI agent tools, persistent memory and the ability to take action? My experience with OpenClaw.'
 pubDate: 'Feb 05 2026'
-heroImage: '../../assets/openclaw-not-agi-but-still-pretty-cool.jpg'
+heroImage: '../../assets/covers/openclaw.png'
 ---
 
 There is a certain disconnect between how AI is portrayed in the media and how it actually works in practice. Headlines speak of superintelligent systems on the verge of replacing human cognition. Reality is more mundane, but in many ways more interesting.

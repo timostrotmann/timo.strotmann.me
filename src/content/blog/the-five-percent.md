@@ -1,8 +1,9 @@
 ---
 title: 'The Five Percent'
-description: 'There is a number that comes up again and again in conversations about ME/CFS. Five percent. The estimated chance of fully recovering from the illness. At first glance, it sounds like hope. Like a small light at the end of a very long tunnel.'
+topics: [personal, health]
+description: 'What does a five percent chance of recovery mean when you live with ME/CFS? A personal reflection on hope and uncertainty.'
 pubDate: 'Jan 25 2026'
-heroImage: '../../assets/the-five-percent.png'
+heroImage: '../../assets/covers/five-percent.png'
 ---
 
 There is a number that comes up again and again in conversations about ME/CFS.

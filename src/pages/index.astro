@@ -2,14 +2,17 @@
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { SITE_TITLE } from '../consts';
 import { Linkedin } from 'lucide-astro';
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead
+			title={`${SITE_TITLE} | AI Service Engineer & Health Advocate`}
+			description="I'm Timo Strotmann, a tech enthusiast, AI service engineer and health advocate. I write about building software, living with chronic illness and patient advocacy."
+		/>
 	</head>
 	<body>
 		<Header />
@@ -17,14 +20,17 @@ import { Linkedin } from 'lucide-astro';
 			<section class="flex flex-col items-center justify-center gap-3 px-4 pb-8 pt-12 text-center">
 				<img
 					class="h-[clamp(140px,26vw,220px)] w-[clamp(140px,26vw,220px)] rounded-full bg-[var(--surface)] object-cover shadow-[var(--box-shadow)]"
-					src="/TimoStrotmann.png"
+					src="/TimoStrotmann.webp"
 					alt="Avatar of Timo Strotmann"
-					width="512"
-					height="512"
+					width="640"
+					height="640"
+					fetchpriority="high"
 				/>
-				<h1 class="m-0 text-[clamp(1.5rem,3.4vw,2.35rem)] tracking-[-0.02em]">Timo Strotmann</h1>
-				<p class="m-0 mt-[-0.15rem] text-[clamp(0.95rem,2.2vw,1.1rem)]">
-					Tech Enthusiast · AI Service Engineer · Health Advocate
+				<h1 class="mt-1 text-[clamp(1.65rem,3.4vw,2.5rem)] font-semibold leading-tight tracking-[-0.04em]">Timo Strotmann</h1>
+				<p class="interests text-[clamp(0.95rem,2.2vw,1.1rem)]">
+					<span>Tech Enthusiast</span>
+					<span>AI Service Engineer</span>
+					<span>Health Advocate</span>
 				</p>
 				<div class="mt-[0.35rem] flex gap-4">
 					<a
@@ -55,6 +61,45 @@ import { Linkedin } from 'lucide-astro';
 </html>
 
 <style>
+	.interests {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		column-gap: 1.15em;
+	}
+
+	.interests span {
+		position: relative;
+		white-space: nowrap;
+	}
+
+	.interests span + span::before {
+		content: '·';
+		position: absolute;
+		right: 100%;
+		width: 1.15em;
+	}
+
+	@media (max-width: 30rem) {
+		.interests span:last-child {
+			flex-basis: 100%;
+		}
+
+		.interests span:last-child::before {
+			content: none;
+		}
+	}
+
+	@media (max-width: 19rem) {
+		.interests span {
+			flex-basis: 100%;
+		}
+
+		.interests span + span::before {
+			content: none;
+		}
+	}
+
 	@media (max-width: 600px) and (max-height: 550px) {
 		section {
 			padding-block: 1rem 0.5rem;

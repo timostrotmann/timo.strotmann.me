@@ -5,34 +5,34 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import { SITE_IMAGE, SITE_TITLE, TOPICS } from '../consts';
 import '../styles/global.css';
 
 type Props = CollectionEntry<'blog'>['data'] & {
 	readingTime?: string;
 };
 
-const { title, description, pubDate, updatedDate, heroImage, readingTime } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, readingTime, topics, draft } = Astro.props;
 ---
 
+<!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} image={heroImage} />
+		<BaseHead title={`${title} | ${SITE_TITLE}`} description={description} type="article" image={heroImage} draft={draft} />
 	</head>
 	<body>
 		<Header />
-		<main class="mx-auto w-full px-4 py-6">
-			<article>
-				<div class="flex w-full justify-center">
-					{heroImage && (
-						<div class="w-full max-w-[1020px] max-h-[255px] overflow-hidden rounded-xl shadow-[var(--box-shadow)]">
-							<Image class="h-full w-full object-cover object-center" width={1020} height={255} src={heroImage} alt="" />
+		<main class="mx-auto w-full max-w-[784px] px-4 py-6">
+			<article class="reading-surface overflow-hidden text-[rgb(var(--gray-dark))]">
+				<Image class="aspect-[2/1] w-full object-cover" width={1200} height={600} fit="cover" src={heroImage ?? SITE_IMAGE} alt="" loading="eager" />
+				<div class="px-5 pb-8 pt-6 sm:px-10 sm:py-10">
+					<div class="mb-6">
+						<div class="mb-3 flex flex-wrap gap-x-4 text-sm font-medium">
+							{draft && <strong>Draft · Local preview</strong>}
+							{topics.map(topic => <a class="hover:underline" href={`/blog/#${topic}`}>{TOPICS[topic]}</a>)}
 						</div>
-					)}
-				</div>
-				<div class="reading-surface mx-auto mt-4 max-w-[720px] p-4 text-[rgb(var(--gray-dark))]">
-					<div class="mb-4 py-4 leading-none">
-						<h1 class="mb-2 text-3xl">{title}</h1>
-						<div class="text-sm text-gray-500">
+						<h1 class="mb-3 text-3xl font-semibold leading-tight tracking-tight">{title}</h1>
+						<div class="text-sm text-[rgb(var(--gray))]">
 							<div class="flex flex-wrap items-center gap-2">
 								<FormattedDate date={pubDate} />
 								{readingTime && <span aria-hidden="true">•</span>}

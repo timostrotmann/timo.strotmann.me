@@ -1,8 +1,9 @@
 ---
 title: 'Part 1: Why ME/CFS and Long COVID Activism in Germany Has Been Relatively Successful'
-description: 'For Patients, This Was Nothing New. When Long COVID began to receive broader public attention in 2020, it was widely framed as a new and unprecedented condition. For many patients, however, it was anything but new. In Germany, patient advocates, ME/CFS activists, and leading researchers quickly recognized familiar patterns that had existed for decades.'
+topics: [health]
+description: 'How patients, advocates and researchers in Germany recognized familiar patterns in Long COVID and drew on decades of experience with ME/CFS.'
 pubDate: 'Jan 28 2026'
-heroImage: '../../assets/For_Patients_This_Was_Nothing_New.png'
+heroImage: '../../assets/covers/advocacy-1.png'
 ---
 
 ## For Patients, This Was Nothing New.

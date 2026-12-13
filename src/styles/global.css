@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@fontsource-variable/geist/index.css";
 @plugin "@tailwindcss/typography";
 
 :root {
@@ -6,7 +7,7 @@
 	--accent: 136, 58, 234;
 	--accent-dark: 74, 37, 138;
 	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
+	--gray: 76, 94, 129;
 	--gray-dark: 34, 41, 57;
 	--gray-light: 229, 233, 240;
 	--gray-gradient: 150deg, rgba(var(--gray-light), 50%), #ffffff;
@@ -19,10 +20,10 @@
 
 html[data-theme='dark'] {
 	color-scheme: dark;
-	--accent: 186, 141, 255;
+	--accent: 205, 173, 255;
 	--accent-dark: 165, 110, 255;
 	--black: 236, 239, 244;
-	--gray: 170, 179, 196;
+	--gray: 191, 202, 219;
 	--gray-dark: 214, 222, 236;
 	--gray-light: 24, 28, 36;
 	--gray-gradient: 150deg, rgba(24, 28, 36, 60%), #0b0d12;
@@ -30,7 +31,7 @@ html[data-theme='dark'] {
 		0 16px 32px rgba(0, 0, 0, 45%);
 	--bg: #0b0d12;
 	--surface: #0f131a;
-	--border: rgba(255, 255, 255, 10%);
+	--border: rgba(255, 255, 255, 24%);
 }
 
 * {
@@ -42,7 +43,7 @@ body {
 	isolation: isolate;
 	background: var(--bg);
 	color: rgb(var(--black));
-	font-family: 'Atkinson', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	font-family: 'Geist Variable', system-ui, sans-serif;
 	min-height: 100vh;
 	min-height: 100dvh;
 	display: flex;
@@ -61,10 +62,16 @@ main :where(a, button, img, h1, p) {
 }
 
 .reading-surface {
-	background: color-mix(in srgb, var(--surface) 94%, transparent);
+	background: color-mix(in srgb, var(--surface) 97%, transparent);
 	border-radius: 1rem;
 }
 
+article .prose {
+	overflow-wrap: anywhere;
+	--tw-prose-bullets: rgb(var(--gray));
+	--tw-prose-counters: rgb(var(--gray));
+	--tw-prose-quote-borders: rgb(var(--gray));
+}
 
 .sr-only {
 	position: absolute;

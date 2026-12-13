@@ -15,8 +15,21 @@ const trees = [
 
 <div class="landscape">
 	<div class="night-sky"></div>
+	<div class="clouds" aria-hidden="true">
+		<svg class="cloud" viewBox="0 0 300 48">
+			<path d="M0 39Q22 34 57 34Q70 21 94 26Q119 -5 151 15Q176 7 197 29Q225 25 242 35L300 39Z" />
+			<path opacity=".6" d="M66 44Q113 41 194 44Q132 47 66 44Z" />
+		</svg>
+		<svg class="cloud" viewBox="0 0 260 40">
+			<path d="M0 36Q21 31 53 31Q68 18 98 23Q119 2 146 16Q159 16 172 27Q192 22 207 31L260 36Z" />
+		</svg>
+		<svg class="cloud" viewBox="0 0 240 30">
+			<path d="M0 25L50 20Q67 10 92 14Q122 -3 142 16Q166 11 187 21L240 25Z" />
+		</svg>
+	</div>
 	<div class="stars">
 		{stars.map(({ x, y, size }) => <i style={`left:${x}%;top:${y}%;width:${size}px;height:${size}px`}></i>)}
+		<div class="meteor"></div>
 	</div>
 	<button class="sun" type="button" data-theme-toggle aria-label="Switch to dark mode"></button>
 	<button class="moon" type="button" data-theme-toggle aria-label="Switch to light mode"></button>
@@ -45,8 +58,10 @@ const trees = [
 		<path fill="var(--slope)" d="M0 79C67 80 96 119 169 132S265 165 326 166 432 154 487 171 588 196 646 189 733 170 812 174 933 143 996 143 1104 114 1179 103 1313 132 1440 80V242H0Z" />
 		<path fill="var(--wood)" d="M0 114C90 144 153 145 228 177S355 199 433 206L538 221 292 230H0Zm1440 25C1337 131 1263 158 1198 160S1081 183 1014 185 931 201 867 206L776 219 1033 229H1440Z" />
 		<path fill="url(#lake-depth)" d="M0 218Q320 216 554 218T1047 217L1440 216V420H0Z" />
-		<g fill="none" stroke="var(--glint)" stroke-linecap="round" opacity=".56">
-			<path d="M212 224h121m16 0h46m143 0h82m183 7h115m25 0h39M98 246h144m58 -6h63m266 11h154m185 -13h115M408 273h111m29 0h47m230 14h119m64 -12h47M157 308h114m63 15h87m237 -14h66m105 23h133m-476 16h111" />
+		<g class="ripples" fill="none" stroke="var(--glint)" stroke-linecap="round" opacity=".56">
+			<path d="M212 224h121m16 0h46m143 0h82m183 7h115m25 0h39M408 273h111m29 0h47m230 14h119m64 -12h47" />
+			<path d="M98 246h144m58 -6h63m266 11h154m185 -13h115M157 308h114m63 15h87m237 -14h66m105 23h133m-476 16h111" />
+			<path stroke-width="2" d="M476 242h44m190 25h57m76 -21h36M543 301h29m10 0h11m108 41h48m59 -38h34" />
 		</g>
 		<path fill="var(--shore)" d="M0 223Q67 225 128 238T263 250L339 260 195 261 279 269 155 271 0 263Zm1440 7Q1340 225 1252 242T1050 258L996 266 1158 267 1096 274 1268 272 1440 261Z" />
 		<g fill="var(--near)">
@@ -97,10 +112,12 @@ const trees = [
 		<path fill="var(--frame)" d="M24 77h84v16H24zm78 5 9 -8h21l9 8v11h-39z" />
 		<path stroke="var(--lamp)" stroke-width="2.5" stroke-dasharray="7 4" d="M32 84h64m14 2h22" />
 		<!-- Tracking dish, feed horn and elevation mount. -->
-		<g transform="translate(172 50) rotate(-32)">
-			<path fill="var(--alloy)" stroke="var(--frame)" stroke-width="1.6" d="M-32 -6Q-27 21 0 22 24 19 32 -6Q0 6 -32 -6Z" />
-			<path d="M-31 -6 0 -17 31 -6M0 -17V2" fill="none" stroke="var(--frame)" stroke-width="1.8" />
-			<circle cy="-17" r="2.5" fill="var(--lamp)" />
+		<g class="dish">
+			<g transform="translate(172 50) rotate(-32)">
+				<path fill="var(--alloy)" stroke="var(--frame)" stroke-width="1.6" d="M-32 -6Q-27 21 0 22 24 19 32 -6Q0 6 -32 -6Z" />
+				<path d="M-31 -6 0 -17 31 -6M0 -17V2" fill="none" stroke="var(--frame)" stroke-width="1.8" />
+				<circle cy="-17" r="2.5" fill="var(--lamp)" />
+			</g>
 		</g>
 		<path fill="var(--frame)" d="m180 62 -8 26h-9v5h33v-5h-10l-2 -26zM19 93h181v3H19z" />
 		<path fill="none" stroke="var(--glint)" opacity=".55" d="M37 108h43m5 0h15m61 3h26" />
@@ -109,7 +126,7 @@ const trees = [
 
 <script>
 	const pad = document.querySelector('.launch-site')!;
-	const button = pad.querySelector('button')!;
+	const button = pad.querySelector<HTMLButtonElement>('.launch-button')!;
 	const rocket = pad.querySelector('.rocket')!;
 
 	button.addEventListener('click', () => {
@@ -118,11 +135,13 @@ const trees = [
 		button.setAttribute('aria-disabled', 'true');
 	});
 
-	rocket.addEventListener('animationend', (event) => {
+	function resetLaunch(event: Event) {
 		if (event.target !== rocket) return;
 		pad.removeAttribute('data-launching');
 		button.removeAttribute('aria-disabled');
-	});
+	}
+	rocket.addEventListener('animationend', resetLaunch);
+	rocket.addEventListener('animationcancel', resetLaunch);
 </script>
 
 <style>
@@ -175,7 +194,88 @@ const trees = [
 	.orbiter {
 		width: clamp(72px, 11vw, 165px);
 		left: 23%;
-		top: 12%;
+		top: 3.25rem;
+	}
+	.clouds {
+		opacity: .48;
+		transition: opacity 1s ease;
+	}
+	:global(html[data-theme='dark']) .clouds { opacity: 0; }
+	.cloud {
+		position: absolute;
+		fill: #fffef3;
+		width: clamp(124px, 21vw, 380px);
+		left: 68%;
+		top: 27%;
+	}
+	.cloud:nth-child(2) {
+		top: 42%;
+		left: 5%;
+		width: clamp(96px, 15vw, 255px);
+		opacity: .75;
+	}
+	.cloud:nth-child(3) {
+		top: 16%;
+		left: 18%;
+		width: clamp(84px, 12vw, 190px);
+		opacity: .55;
+	}
+	.meteor {
+		position: absolute;
+		left: 29%;
+		top: 13%;
+		width: clamp(54px, 9vw, 140px);
+		height: 2px;
+		border-radius: 100%;
+		background: linear-gradient(90deg, transparent, #d6e5ff 90%, white);
+		transform-origin: right;
+		rotate: 150deg;
+		opacity: 0;
+	}
+	.dish { transform-origin: 182px 65px; }
+
+	@media (prefers-reduced-motion: no-preference) {
+		.cloud {
+			left: 0;
+			animation: drift 94s linear -70s infinite;
+		}
+		.cloud:nth-child(2) { left: 0; animation-duration: 125s; animation-delay: -22s; }
+		.cloud:nth-child(3) { left: 0; animation-duration: 152s; animation-delay: -46s; }
+		:global(html[data-theme='dark']) .cloud { animation-play-state: paused; }
+		:global(html[data-theme='dark']) .meteor { animation: shooting-star 26s linear 3s infinite; }
+		.orbiter {
+			left: 0;
+			animation: orbit 100s linear -29s infinite;
+		}
+		.ripples path { animation: shimmer 5s ease-in-out infinite alternate; }
+		.ripples path:nth-child(2) { animation-duration: 7s; animation-delay: -6s; }
+		.ripples path:nth-child(3) { animation-duration: 3.5s; animation-delay: -2s; }
+		.dish { animation: track 32s ease-in-out infinite; }
+	}
+	@keyframes drift {
+		from { transform: translateX(-100%); }
+		to { transform: translateX(100vw); }
+	}
+	@keyframes shooting-star {
+		0% { opacity: 0; transform: translateX(0) scaleX(.1); }
+		1% { opacity: .9; transform: translateX(70%) scaleX(.8); }
+		3.5%, 100% { opacity: 0; transform: translateX(260%) scaleX(.15); }
+	}
+	@keyframes orbit {
+		0% { transform: translate(-100%, 12vh) rotate(-12deg); }
+		25% { transform: translate(20vw, 3vh) rotate(5deg); }
+		50% { transform: translate(45vw, 0) rotate(23deg); }
+		75% { transform: translate(72vw, 3vh) rotate(41deg); }
+		100% { transform: translate(100vw, 12vh) rotate(58deg); }
+	}
+	@keyframes shimmer {
+		from { opacity: .28; transform: translateX(-9px); }
+		to { opacity: 1; transform: translateX(9px); }
+	}
+	@keyframes track {
+		0%, 15%, 90%, 100% { rotate: 0deg; }
+		25%, 46% { rotate: 18deg; }
+		56%, 80% { rotate: -9deg; }
 	}
 	.facility { width: clamp(100px, 16vw, 258px); }
 	.launch-site { left: 12%; bottom: 17%; }
@@ -281,7 +381,6 @@ const trees = [
 		.sun { left: 6%; top: 24%; }
 		.moon { right: 7%; top: 19%; }
 		.terrain { height: 39%; }
-		.orbiter { top: 10%; left: 6%; }
 		.launch-site { left: 2%; bottom: 14%; }
 		.ground-station { right: 1%; bottom: 13%; }
 	}

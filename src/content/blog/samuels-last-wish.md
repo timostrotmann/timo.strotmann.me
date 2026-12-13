@@ -1,10 +1,9 @@
 ---
 title: 'Samuel’s Last Wish'
-description: 'This text discusses severe chronic illness (ME/CFS), intense physical suffering, and assisted dying. Please read this text only if you feel  stable enough to do so.
-
-When you are reading this text, Samuel is dead.'
+topics: [health]
+description: 'Samuel wanted his story to be heard. This post discusses severe ME/CFS, intense physical suffering and assisted dying. Please read only if you feel able to.'
 pubDate: 'Jan 31 2026'
-heroImage: '../../assets/hero_samuels-last-wish.png'
+heroImage: '../../assets/covers/samuel.png'
 ---
 
 **Content Warning:** This text discusses severe chronic illness (ME/CFS), intense physical suffering, and assisted dying. Please read this text only if you feel  stable enough to do so.

@@ -3,15 +3,12 @@ import HeaderLink from './HeaderLink.astro';
 import Landscape from './Landscape.astro';
 import { Sun, Moon } from 'lucide-astro';
 ---
-
 <Landscape />
 <header>
 	<nav>
-		
 		<div class="internal-links">
 			<HeaderLink href="/">Home</HeaderLink>
 			<HeaderLink href="/blog">Blog</HeaderLink>
-			<HeaderLink href="/about">About</HeaderLink>
 		</div>
 		<div class="header-actions">
 			<button class="theme-toggle" id="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
@@ -24,39 +21,25 @@ import { Sun, Moon } from 'lucide-astro';
 </header>
 <script is:inline>
 	(() => {
-		const storageKey = 'theme';
 		const toggle = document.getElementById('theme-toggle');
-		const getTheme = () => {
-			const stored = localStorage.getItem(storageKey);
-			if (stored === 'dark' || stored === 'light') return stored;
-			return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-		};
+		const root = document.documentElement;
 		const setTheme = (theme) => {
-			document.documentElement.dataset.theme = theme;
-			document.documentElement.style.colorScheme = theme;
-			localStorage.setItem(storageKey, theme);
-			if (toggle) {
-				toggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-			}
+			root.dataset.theme = theme;
+			root.style.colorScheme = theme;
+			toggle.setAttribute('aria-pressed', String(theme === 'dark'));
 		};
-		const syncToggle = () => {
-			const theme = document.documentElement.dataset.theme || getTheme();
-			if (toggle) {
-				toggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-			}
-		};
-		syncToggle();
+		setTheme(root.dataset.theme);
 		const toggleTheme = () => {
-			const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+			const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
 			setTheme(next);
+			try { localStorage.setItem('theme', next); } catch { /* Storage is optional. */ }
 		};
 		document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
 			button.addEventListener('click', toggleTheme);
 		});
 		window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
-			if (!localStorage.getItem(storageKey)) {
-				setTheme(event.matches ? 'dark' : 'light');
-			}
+			try { if (localStorage.getItem('theme')) return; } catch { /* Follow the system. */ }
+			setTheme(event.matches ? 'dark' : 'light');
 		});
 	})();
 </script>
@@ -64,16 +47,6 @@ import { Sun, Moon } from 'lucide-astro';
 	header {
 		margin-bottom: 5px;
 		padding: 0 1em;
-		
-	}
-	h2 {
-		margin: 0;
-		font-size: 1em;
-	}
-
-	h2 a,
-	h2 a.active {
-		text-decoration: none;
 	}
 	nav {
 		position: relative;
@@ -83,17 +56,7 @@ import { Sun, Moon } from 'lucide-astro';
 	}
 	.internal-links {
 		display: flex;
-		gap: 0.5rem;
-	}
-	nav a {
-		padding: 1em 0.5em;
-		color: var(--black);
-		border-bottom: 4px solid transparent;
-		text-decoration: none;
-	}
-	nav a.active {
-		text-decoration: none;
-		border-bottom-color: var(--accent);
+		gap: clamp(0.25rem, 1.2vw, 1rem);
 	}
 	.header-actions {
 		position: absolute;

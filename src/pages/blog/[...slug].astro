@@ -1,24 +1,44 @@
 ---
-import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { type CollectionEntry, render } from 'astro:content';
+import { getBlogPosts } from '../../blog';
 import BlogPost from '../../layouts/BlogPost.astro';
 import '../../styles/global.css';
 import readingTime from 'reading-time';
 export async function getStaticPaths() {
-	const posts = await getCollection('blog');
+	const posts = await getBlogPosts();
 	return posts.map((post) => ({
 		params: { slug: post.id },
-		props: post,
+		props: {
+			post,
+			related: posts.filter((other) =>
+				!other.data.draft && other.id !== post.id &&
+				other.data.topics.some((topic) => post.data.topics.includes(topic))
+			).slice(0, 2).map(({ id, data }) => ({ id, title: data.title })),
+		},
 	}));
 }
-type Props = CollectionEntry<'blog'>;
+interface Props {
+	post: CollectionEntry<'blog'>;
+	related: { id: string; title: string }[];
+}
 
-const post = Astro.props;
+const { post, related } = Astro.props;
 const { Content } = await render(post);
 const stats = readingTime(post.body ?? '');
 ---
 
 <BlogPost {...post.data} readingTime={stats.text}>
-	<div class="prose max-w-none text-[rgb(var(--gray-dark))] prose-headings:text-[rgb(var(--black))] prose-a:text-[rgb(var(--accent))] prose-a:no-underline hover:prose-a:underline prose-strong:text-[rgb(var(--black))] prose-code:text-[rgb(var(--black))] prose-hr:border-[rgba(var(--gray),0.4)] prose-blockquote:text-[rgb(var(--black))]">
+	<div class="prose max-w-none text-[rgb(var(--gray-dark))] prose-headings:text-[rgb(var(--black))] prose-a:text-[rgb(var(--accent))] prose-a:underline prose-strong:text-[rgb(var(--black))] prose-code:text-[rgb(var(--black))] prose-hr:border-[rgba(var(--gray),0.4)] prose-blockquote:text-[rgb(var(--black))]">
 		<Content />
 	</div>
+	{related.length > 0 && (
+		<aside class="mt-10 border-t border-[var(--border)] pt-6">
+			<h2 class="mb-3 text-xl font-semibold">Related posts</h2>
+			<ul class="space-y-3">
+				{related.map(({ id, title }) => (
+					<li><a class="underline underline-offset-4" href={`/blog/${id}/`}>{title}</a></li>
+				))}
+			</ul>
+		</aside>
+	)}
 </BlogPost>

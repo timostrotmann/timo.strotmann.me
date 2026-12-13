@@ -1,8 +1,9 @@
 ---
 title: 'Part 2: Why ME/CFS and Long COVID Activism in Germany Has Been Relatively Successful'
-description: 'Media Visibility Became a Key to the Success of PAIS and IACC Activism in Germany. One of the central reasons why activism around post-acute infectious syndromes (PAIS) and infection-associated chronic conditions (IACCs) such as ME/CFS and Long COVID has been comparatively successful in Germany is **media visibility**. Public attention did not emerge by chance it was the result of sustained, strategic, and often patient-led efforts to bring these illnesses into the public eye.'
+topics: [health]
+description: 'How patient advocates brought ME/CFS and Long COVID into the German media and kept public attention on the people living with these illnesses.'
 pubDate: 'Jan 29 2026'
-heroImage: '../../assets/camp_beds_me_longcovid.jpeg'
+heroImage: '../../assets/covers/advocacy-2.png'
 ---
 
 # Media Visibility Became a Key to the Success of PAIS and IACC Activism in Germany

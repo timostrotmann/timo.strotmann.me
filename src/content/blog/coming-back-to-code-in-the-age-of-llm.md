@@ -1,8 +1,9 @@
 ---
 title: 'Coming Back to Code in the Age of LLMs'
-description: 'After almost three years of only partially following developments in flied of software engineering, returning to active development feels like stepping into a much faster paced workflow. This long pause was not intentional.'
+topics: [technology, personal]
+description: 'After nearly three years away from active development, I returned to a world where large language models had become part of everyday programming.'
 pubDate: 'Jan 24 2026'
-heroImage: '../../assets/coming-back-to-code-in-the-age-of-llm.png'
+heroImage: '../../assets/covers/return-to-code.png'
 ---
 
 After almost three years of only partially following developments in flied of software engineering, returning to active development feels like stepping into a much faster paced workflow. This long pause was not intentional. Due to health related limitations, I was unable to actively develop software for an extended period of time and could only observe changes in the field from a distance.

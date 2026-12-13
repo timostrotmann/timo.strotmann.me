@@ -1,66 +1,104 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
+import { Rss } from 'lucide-astro';
+import readingTime from 'reading-time';
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
-import readingTime from 'reading-time';
+import { getBlogPosts } from '../../blog';
+import { SITE_DESCRIPTION, SITE_IMAGE, SITE_TITLE, TOPICS } from '../../consts';
 
-const posts = (await getCollection('blog')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+const posts = await getBlogPosts();
+const filters = Object.entries({ all: 'All', ...TOPICS });
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead title={`Blog | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
 		<Header />
-		<main class="mx-auto flex w-full max-w-[960px] justify-center px-4 py-10">
-			<section class="w-full">
-				<ul class="grid list-none justify-items-center gap-8 p-0 m-0 sm:grid-cols-2">
-					{
-						posts.map((post) => (
-							<li class="reading-surface w-full max-w-[420px] p-3">
-								<a
-									class="group block text-inherit no-underline transition duration-200"
-									href={`/blog/${post.id}/`}
-								>
-									{post.data.heroImage && (
-										<div class="mb-2 h-[180px] overflow-hidden rounded-xl">
-											<Image
-												class="h-full w-full object-cover object-center transition duration-200"
-												width={720}
-												height={180}
-												src={post.data.heroImage}
-												alt=""
-											/>
-										</div>
-									)}
-									<h4 class="m-0 text-lg leading-tight text-[rgb(var(--black))] transition duration-200 ">
-										{post.data.title}
-									</h4>
-									<p class="m-0 text-xs text-[rgb(var(--gray))] transition duration-200 ">
-										<span class="inline-flex flex-wrap items-center gap-2">
-											<FormattedDate date={post.data.pubDate} />
-											<span aria-hidden="true">•</span>
-												<span>{readingTime(post.body ?? '').text}</span>
-										</span>
-									</p>
-									<p class="mt-2 line-clamp-3 text-sm">
-										{post.data.description}
-									</p>
-								</a>
-							</li>
-						))
-					}
-				</ul>
-			</section>
+		<main class="mx-auto w-full max-w-[960px] px-4 pb-10 pt-5">
+			<div class="mb-5 flex items-center justify-between">
+				<h1 class="text-4xl font-semibold tracking-tight">Blog</h1>
+				<a href="/rss.xml" class="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium hover:underline">
+					<Rss size={17} aria-hidden="true" /> RSS
+				</a>
+			</div>
+			<nav aria-label="Filter posts by topic" class="topics mb-6 flex flex-wrap gap-2">
+				{filters.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+			</nav>
+			<p class="sr-only" role="status" id="post-count"></p>
+			<ul class="grid gap-6 sm:grid-cols-2">
+				{posts.map(({ id, data, body }) => (
+					<li class="reading-surface overflow-hidden" data-topics={data.topics.join(' ')}>
+						<a class="group block h-full" href={`/blog/${id}/`}>
+							<Image class="aspect-[2/1] w-full object-cover" width={900} height={450} fit="cover" src={data.heroImage ?? SITE_IMAGE} alt="" />
+							<div class="p-5">
+								<p class="mb-2 flex flex-wrap gap-x-3 text-sm font-medium text-[rgb(var(--gray))]">
+									{data.draft && <strong>Draft</strong>}
+									{data.topics.map(topic => <span>{TOPICS[topic]}</span>)}
+								</p>
+								<h2 class="text-xl font-semibold leading-tight tracking-tight group-hover:underline">
+									{data.title}
+								</h2>
+								<p class="my-3 line-clamp-3 text-[rgb(var(--gray-dark))]">{data.description}</p>
+								<p class="text-sm text-[rgb(var(--gray))]">
+									<FormattedDate date={data.pubDate} /> · {readingTime(body ?? '').text}
+								</p>
+							</div>
+						</a>
+					</li>
+				))}
+			</ul>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<script>
+	const links = document.querySelectorAll<HTMLAnchorElement>('.topics a');
+	const cards = document.querySelectorAll<HTMLElement>('[data-topics]');
+	const count = document.getElementById('post-count')!;
+
+	function filterPosts() {
+		const selected = Array.from(links).find(link => link.hash === location.hash) ?? links[0];
+		const topic = selected.hash.slice(1);
+		let visible = 0;
+		for (const link of links) {
+			if (link === selected) link.setAttribute('aria-current', 'true');
+			else link.removeAttribute('aria-current');
+		}
+		for (const card of cards) {
+			card.hidden = topic !== 'all' && !card.dataset.topics?.split(' ').includes(topic);
+			if (!card.hidden) visible++;
+		}
+		count.textContent = `${visible} ${visible === 1 ? 'post' : 'posts'}`;
+	}
+
+	filterPosts();
+	window.addEventListener('hashchange', filterPosts);
+</script>
+
+<style>
+	.topics a {
+		padding: 0.6rem 1rem;
+		border: 1px solid var(--border);
+		border-radius: 2rem;
+		background: var(--surface);
+		font-size: .9rem;
+		font-weight: 500;
+	}
+	.topics a:hover { border-color: currentColor; }
+	.topics a[aria-current] {
+		background: rgb(var(--black));
+		color: var(--surface);
+	}
+	li a:focus-visible { outline-offset: -4px; }
+	@media (max-width: 35rem) {
+		.topics { display: grid; grid-template-columns: repeat(2, 1fr); }
+		.topics a { padding-inline: .35rem; text-align: center; }
+	}
+</style>
