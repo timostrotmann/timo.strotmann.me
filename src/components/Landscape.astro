@@ -125,6 +125,8 @@ const trees = [
 </div>
 
 <script>
+	import { track } from '../analytics';
+
 	const pad = document.querySelector('.launch-site')!;
 	const button = pad.querySelector<HTMLButtonElement>('.launch-button')!;
 	const rocket = pad.querySelector('.rocket')!;
@@ -133,6 +135,7 @@ const trees = [
 		if (pad.hasAttribute('data-launching')) return;
 		pad.setAttribute('data-launching', '');
 		button.setAttribute('aria-disabled', 'true');
+		track('rocket-launch');
 	});
 
 	function resetLaunch(event: Event) {

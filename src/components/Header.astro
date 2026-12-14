@@ -19,29 +19,30 @@ import { Sun, Moon } from 'lucide-astro';
 		</div>
 	</nav>
 </header>
-<script is:inline>
-	(() => {
-		const toggle = document.getElementById('theme-toggle');
-		const root = document.documentElement;
-		const setTheme = (theme) => {
-			root.dataset.theme = theme;
-			root.style.colorScheme = theme;
-			toggle.setAttribute('aria-pressed', String(theme === 'dark'));
-		};
-		setTheme(root.dataset.theme);
-		const toggleTheme = () => {
-			const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-			setTheme(next);
-			try { localStorage.setItem('theme', next); } catch { /* Storage is optional. */ }
-		};
-		document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
-			button.addEventListener('click', toggleTheme);
-		});
-		window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
-			try { if (localStorage.getItem('theme')) return; } catch { /* Follow the system. */ }
-			setTheme(event.matches ? 'dark' : 'light');
-		});
-	})();
+<script>
+	import { track } from '../analytics';
+
+	const toggle = document.getElementById('theme-toggle')!;
+	const root = document.documentElement;
+	const setTheme = (theme: string) => {
+		root.dataset.theme = theme;
+		root.style.colorScheme = theme;
+		toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+	};
+	setTheme(root.dataset.theme ?? 'light');
+	const toggleTheme = () => {
+		const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+		setTheme(next);
+		try { localStorage.setItem('theme', next); } catch { /* Storage is optional. */ }
+		track('theme-change', { theme: next });
+	};
+	document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+		button.addEventListener('click', toggleTheme);
+	});
+	window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+		try { if (localStorage.getItem('theme')) return; } catch { /* Follow the system. */ }
+		setTheme(event.matches ? 'dark' : 'light');
+	});
 </script>
 <style>
 	header {

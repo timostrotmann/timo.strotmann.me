@@ -1,0 +1,90 @@
+---
+import { Link2, Share2 } from 'lucide-astro';
+---
+
+<div id="article-actions" hidden class="mt-8 border-t border-[var(--border)] pt-4">
+	<div class="flex flex-wrap items-center gap-3">
+		<button type="button" id="share-article" hidden>
+			<Share2 size={16} aria-hidden="true" /> Share
+		</button>
+		<button type="button" id="copy-article">
+			<Link2 size={17} aria-hidden="true" /> Copy link
+		</button>
+		<span role="status" class="text-sm text-[rgb(var(--gray))]"></span>
+	</div>
+	<input hidden readonly aria-label="Article link" class="mt-2 w-full rounded border border-[var(--border)] p-2 text-sm" />
+</div>
+
+<script>
+	import { track } from '../analytics';
+
+	const body = document.getElementById('article-body')!;
+	const actions = document.getElementById('article-actions')!;
+	const share = actions.querySelector<HTMLButtonElement>('#share-article')!;
+	const copy = actions.querySelector<HTMLButtonElement>('#copy-article')!;
+	const status = actions.querySelector<HTMLElement>('[role="status"]')!;
+	const link = actions.querySelector('input')!;
+	const url = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')!.href;
+
+	actions.hidden = false;
+	share.hidden = typeof navigator.share !== 'function';
+	share.addEventListener('click', async () => {
+		status.textContent = '';
+		try {
+			await navigator.share({ title: document.title, url });
+			track('article-share', { method: 'native' });
+		} catch (error) {
+			if (error instanceof DOMException && error.name === 'AbortError') return;
+			status.textContent = 'Sharing unavailable. Try copying the link.';
+		}
+	});
+
+	copy.addEventListener('click', async () => {
+		try {
+			await navigator.clipboard.writeText(url);
+			link.hidden = true;
+			status.textContent = 'Link copied!';
+			track('article-share', { method: 'copy' });
+		} catch {
+			status.textContent = 'Copy this link manually.';
+			link.value = url;
+			link.hidden = false;
+			link.select();
+		}
+	});
+
+	// Count each scroll milestone once per page, using only the article text.
+	let next = 25;
+	function measureProgress() {
+		const { top, height } = body.getBoundingClientRect();
+		if (!height || window.scrollY <= 0) return;
+		const percent = ((window.innerHeight - top) / height) * 100;
+		while (next <= 100 && percent >= next) {
+			track('article-progress', { percent: next });
+			next += 25;
+		}
+		if (next > 100) window.removeEventListener('scroll', measureProgress);
+	}
+	window.addEventListener('scroll', measureProgress, { passive: true });
+</script>
+
+<style>
+	button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 44px;
+		padding: 0.5rem 1rem;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		font-size: 0.875rem;
+		font-weight: 500;
+		cursor: pointer;
+	}
+	button:hover {
+		background: rgba(var(--gray), 0.1);
+	}
+	button[hidden] {
+		display: none;
+	}
+</style>
