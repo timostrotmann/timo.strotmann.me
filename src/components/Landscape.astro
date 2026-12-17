@@ -1,4 +1,6 @@
 ---
+import SantaSleigh from './SantaSleigh.astro';
+
 // Fixed coordinates keep the view identical when navigating between pages.
 const stars = Array.from({ length: 68 }, (_, i) => ({
 	x: (i * 47 + 7) % 101,
@@ -33,29 +35,27 @@ const trees = [
 	</div>
 	<button class="sun" type="button" data-theme-toggle aria-label="Switch to dark mode"></button>
 	<button class="moon" type="button" data-theme-toggle aria-label="Switch to light mode"></button>
-	<svg class="orbiter" viewBox="0 0 170 63" aria-hidden="true" focusable="false">
-		<path d="M1 61Q71 57 128 25" fill="none" stroke="var(--alloy)" stroke-width="1" stroke-dasharray="2 6" opacity=".65" />
-		<g transform="translate(129 23) rotate(-23)">
-			<path d="M-29 1H29" stroke="var(--frame)" stroke-width="2" />
-			<path fill="var(--panel)" d="M-33 -6h22V7h-22zM11 -6h22V7H11z" />
-			<path stroke="var(--alloy)" stroke-width=".8" d="M-26 -6V7m8 -13V7m36 -13V7m8 -13V7M-33 0h22m22 0h22" />
-			<path fill="var(--hull)" stroke="var(--frame)" d="m-7 -5 5 -4 9 4v11L2 9l-9 -4z" />
-			<path fill="var(--copper)" d="m-7 -5 9 3v11l-9 -4z" />
-			<path fill="var(--frame)" d="M0 -9q7 2 10 -7z" />
-		</g>
-	</svg>
+	<SantaSleigh />
 	<svg class="terrain" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true" focusable="false">
 		<defs>
-			<path id="alpine-fir" d="M0 0 -2 -1 -2 -10 -12 -9 -6 -17 -14 -15 -7 -25 -12 -23 -5 -33 -9 -32 -3 -42 0 -55 3 -43 8 -34 5 -34 11 -25 6 -26 13 -17 7 -18 15 -10 2 -12 2 0Z" />
+			<g id="alpine-fir">
+				<path fill="var(--near)" d="M0 0 -2 -1 -2 -10 -12 -9 -6 -17 -14 -15 -7 -25 -12 -23 -5 -33 -9 -32 -3 -42 0 -55 3 -43 8 -34 5 -34 11 -25 6 -26 13 -17 7 -18 15 -10 2 -12 2 0Z" />
+				<path fill="var(--snow)" d="M0 -56 4 -43 8 -36 2 -38 0 -41 -4 -36 -9 -33 -4 -43ZM-5 -33 -2 -34 -6 -27 0 -30 5 -29 3 -34 11 -26 6 -26 1 -27 -5 -25 -12 -23ZM-7 -24 -2 -25 -8 -19 0 -21 7 -19 6 -23 13 -17 3 -18 0 -19 -7 -16 -14 -15Z" />
+				<path fill="var(--drift)" d="M-6 -15 0 -16 -4 -13 4 -15 8 -17 15 -10 5 -12 1 -13 -12 -9Z" />
+			</g>
 			<linearGradient id="lake-depth" x2="0" y2="1">
 				<stop stop-color="var(--water-light)" />
 				<stop offset="1" stop-color="var(--water-deep)" />
 			</linearGradient>
 		</defs>
-		<!-- Distant stone peaks and their sunlit faces. -->
+		<!-- Snowfields break into shaded rock along the ridgelines. -->
 		<path fill="var(--ridge)" d="M0 87 70 104 118 72 156 85 233 28 247 33 263 22 302 68 324 75 380 123 423 104 459 121 517 99 583 132 609 121 664 147 720 129 777 151 834 115 868 125 932 83 964 97 1030 49 1053 59 1092 23 1113 34 1131 20 1198 73 1234 59 1290 88 1356 45 1440 72V240H0Z" />
-		<path fill="var(--stone)" d="m157 85 76 -57 -20 27 -8 19 -19 6 -32 31 16 -28Zm77 -26 29 -37 39 46 -23 -12 -9 -15 -8 13 -9 -4 -28 30Zm724 46 72 -56 -28 38 -17 4 -31 34Zm92 -31 42 -51 -14 30 -13 7 -18 25Zm38 10 43 -64 67 53 -49 -29 -12 -13 -14 24 -13 2Z" />
+		<path fill="var(--drift)" d="M70 104 118 72 156 85 233 28 247 33 263 22 302 68 324 75 380 123 322 98 306 105 283 77 275 85 257 59 228 99 235 74 203 98 210 81 173 98 143 96 114 87Z
+			M380 123 423 104 459 121 517 99 583 132 609 121 664 147 720 129 777 151 834 115 868 125 932 83 964 97 1030 49 1053 59 1092 23 1113 34 1131 20 1198 73 1234 59 1290 88 1356 45 1440 72 1440 100 1360 66 1372 83 1340 72 1304 94 1240 81 1216 99 1191 85 1185 89 1140 50 1147 73 1125 56 1080 97 1099 60 1085 68 1086 52 1046 89 1034 77 1009 107 1006 94 974 118 932 104 915 120 917 108 866 140 839 130 779 163 715 142 666 161 610 133 578 148 517 116 476 138 425 115Z" />
+		<path fill="var(--snow)" d="M70 104 118 72 109 88ZM156 85 233 28 213 57 206 74 186 80 154 111 170 83ZM203 78 247 33 263 22 302 68 277 51 267 37 254 57 249 49 225 80 233 57ZM283 75 324 75 380 123 318 91 299 94Z
+			M459 121 517 99 494 118 478 117 453 133ZM868 125 932 83 909 109 895 111 870 134ZM964 97 1030 49 1002 87 985 91 954 125ZM1026 88 1053 59 1092 23 1078 53 1065 60 1047 85 1051 71ZM1088 84 1113 34 1131 20 1198 73 1149 44 1137 31 1123 55 1110 57ZM1198 73 1234 59 1226 74 1210 78 1202 88ZM1290 88 1356 45 1337 68 1324 70 1299 92Z" />
 		<path fill="var(--slope)" d="M0 79C67 80 96 119 169 132S265 165 326 166 432 154 487 171 588 196 646 189 733 170 812 174 933 143 996 143 1104 114 1179 103 1313 132 1440 80V242H0Z" />
+		<path fill="var(--drift)" d="M0 77C67 78 96 117 169 130S265 163 326 164 432 152 487 169 588 194 646 187 733 168 812 172 933 141 996 141 1104 112 1179 101 1313 130 1440 78V101Q1372 121 1260 117T1072 143L1121 138Q1060 155 968 157C910 159 881 190 794 186Q740 177 645 197C542 209 503 167 389 177Q272 185 194 153T0 100Z" />
 		<path fill="var(--wood)" d="M0 114C90 144 153 145 228 177S355 199 433 206L538 221 292 230H0Zm1440 25C1337 131 1263 158 1198 160S1081 183 1014 185 931 201 867 206L776 219 1033 229H1440Z" />
 		<path fill="url(#lake-depth)" d="M0 218Q320 216 554 218T1047 217L1440 216V420H0Z" />
 		<g class="ripples" fill="none" stroke="var(--glint)" stroke-linecap="round" opacity=".56">
@@ -64,15 +64,17 @@ const trees = [
 			<path stroke-width="2" d="M476 242h44m190 25h57m76 -21h36M543 301h29m10 0h11m108 41h48m59 -38h34" />
 		</g>
 		<path fill="var(--shore)" d="M0 223Q67 225 128 238T263 250L339 260 195 261 279 269 155 271 0 263Zm1440 7Q1340 225 1252 242T1050 258L996 266 1158 267 1096 274 1268 272 1440 261Z" />
-		<g fill="var(--near)">
-			<path d="M0 302Q82 310 132 327T259 344L337 358 230 361 372 374 470 390Q290 385 206 400L155 420H0ZM1440 297Q1349 312 1281 331T1138 362Q1056 366 994 383L913 397 1047 399 976 409 877 420H1440Z" />
-			{trees.map(([x, y, scale]) => <use href="#alpine-fir" transform={`translate(${x} ${y}) scale(${scale})`} />)}
-		</g>
+		<path fill="var(--snow)" d="M0 220Q67 222 128 235T263 247L339 260Q191 253 127 252L205 261 0 249ZM1440 227Q1340 222 1252 239T1050 255L996 266 1231 256 1158 267 1440 246Z" />
+		<!-- Snowbanks and the trees on the near shore -->
+		<path fill="var(--drift)" d="M0 302Q82 310 132 327T259 344L337 358 230 361 372 374 470 390Q290 385 206 400L155 420H0ZM1440 297Q1349 312 1281 331T1138 362Q1056 366 994 383L913 397 1047 399 976 409 877 420H1440Z" />
+		<path fill="var(--snow)" d="M0 295Q82 303 132 320T259 340L337 358Q236 348 120 347L200 361Q84 343 0 357ZM1440 290Q1349 305 1281 324T1138 356Q1056 360 994 380L913 397Q1171 371 1276 363L1195 360Q1360 326 1440 340Z" />
+		{trees.map(([x, y, scale]) => <use href="#alpine-fir" transform={`translate(${x} ${y}) scale(${scale})`} />)}
 	</svg>
 	<!-- Two low islands anchor the facilities to the same waterline at every screen size. -->
 	<div class="facility launch-site">
 		<svg viewBox="0 0 236 168" aria-hidden="true" focusable="false">
 			<path fill="var(--shore)" d="m1 151 25 -4 38 -2 29 -6h88l24 7 28 4 -12 3H34z" />
+			<path fill="var(--snow)" d="M1 151Q20 143 56 144L93 139H181Q218 142 233 150L121 147Z" />
 			<!-- Service tower and the two retractable access arms. -->
 			<g fill="none" stroke="var(--frame)" stroke-linejoin="round">
 				<path stroke-width="3" d="M64 139V43h13v96M61 43h19M64 60l13 15 -13 15 13 15 -13 15 13 16M64 75l13 -15m-13 45 13 -15m-13 46 13 -16" />
@@ -81,6 +83,7 @@ const trees = [
 			</g>
 			<circle cx="70" cy="27" r="1.8" fill="var(--lamp)" />
 			<path fill="var(--alloy)" stroke="var(--frame)" d="M29 139v-11l7 -6h15l8 6v11zm99 0v-12l8 -9h24l12 10v11z" />
+			<path fill="var(--snow)" d="M27 129 35 120H52L60 128 47 125 36 126ZM126 128 135 116H161L174 129 158 123 139 122Z" />
 			<path fill="var(--frame)" d="M21 138h162v5H21zM134 128h29v10h-29z" />
 			<path stroke="var(--lamp)" stroke-width="2" d="M137 131h7m3 0h7m3 0h4" />
 			<path fill="none" stroke="var(--glint)" opacity=".55" d="M49 156h47m5 0h16m19 4h26" />
@@ -101,6 +104,7 @@ const trees = [
 	</div>
 	<svg class="facility ground-station" viewBox="0 0 238 120" aria-hidden="true" focusable="false">
 		<path fill="var(--shore)" d="m1 102 29 -4 23 -6h129l26 5 29 3 -14 4H26z" />
+		<path fill="var(--snow)" d="M1 102Q22 94 53 92H182L237 100 153 98Z" />
 		<!-- The computing hall's glass dome follows the geometry of a neural network. -->
 		<path fill="var(--panel)" stroke="var(--frame)" stroke-width="2" d="M29 78q4 -30 37 -41 32 10 39 41z" />
 		<g fill="none" stroke="var(--circuit)" stroke-width="1">
@@ -110,6 +114,7 @@ const trees = [
 			<circle cx="47" cy="61" r="2" /><circle cx="86" cy="61" r="2" /><circle cx="66" cy="76" r="2" />
 		</g>
 		<path fill="var(--frame)" d="M24 77h84v16H24zm78 5 9 -8h21l9 8v11h-39z" />
+		<path fill="var(--snow)" d="M37 55Q65 15 97 56L79 48 73 50 62 45ZM21 78Q45 73 72 76L109 76 101 80ZM103 80 110 72H133L142 82 128 78Z" />
 		<path stroke="var(--lamp)" stroke-width="2.5" stroke-dasharray="7 4" d="M32 84h64m14 2h22" />
 		<!-- Tracking dish, feed horn and elevation mount. -->
 		<g class="dish">
@@ -122,6 +127,7 @@ const trees = [
 		<path fill="var(--frame)" d="m180 62 -8 26h-9v5h33v-5h-10l-2 -26zM19 93h181v3H19z" />
 		<path fill="none" stroke="var(--glint)" opacity=".55" d="M37 108h43m5 0h15m61 3h26" />
 	</svg>
+	<div class="snowfall" aria-hidden="true"></div>
 </div>
 
 <script>
@@ -154,16 +160,17 @@ const trees = [
 		z-index: -1;
 		overflow: clip;
 		pointer-events: none;
-		background: linear-gradient(175deg, #9fcbd1, #e1ece0 45%, #ffe1af 73%, #f7c092);
-		--ridge: #b1bdb5;
-		--stone: #f0dfc0;
-		--slope: #82a6a0;
-		--wood: #548585;
-		--water-light: #bfd9c9;
-		--water-deep: #669c9a;
-		--glint: #f8eed3;
-		--shore: #4a7974;
-		--near: #264f4c;
+		background: linear-gradient(175deg, #92c1db, #d6e8f0 45%, #ffe2c4 73%, #fac8ae);
+		--snow: #fffdfa;
+		--drift: #dcebf7;
+		--ridge: #9ab2c8;
+		--slope: #839fb6;
+		--wood: #527a87;
+		--water-light: #b5d7e3;
+		--water-deep: #6094ab;
+		--glint: #f6fdff;
+		--shore: #517586;
+		--near: #214456;
 		--frame: #36575c;
 		--alloy: #92aaa7;
 		--hull: #f0ead4;
@@ -173,8 +180,9 @@ const trees = [
 		--lamp: #edd399;
 	}
 	:global(html[data-theme='dark']) .landscape {
-		--ridge: #414e72;
-		--stone: #7b85a4;
+		--snow: #c4d5ef;
+		--drift: #869ec2;
+		--ridge: #4e6081;
 		--slope: #303e60;
 		--wood: #233554;
 		--water-light: #435674;
@@ -190,14 +198,30 @@ const trees = [
 		--circuit: #77b8c2;
 		--lamp: #ffd59b;
 	}
-	.orbiter, .facility {
+	.snowfall { position: absolute; inset: 0; }
+	.snowfall::before, .snowfall::after {
+		content: '';
 		position: absolute;
-		height: auto;
+		inset: calc(-1 * var(--repeat) - 6vw) 0 -6vw;
+		transform: skewY(-6deg);
 	}
-	.orbiter {
-		width: clamp(72px, 11vw, 165px);
-		left: 23%;
-		top: 3.25rem;
+	.snowfall::before {
+		--repeat: 317px;
+		background:
+			radial-gradient(circle at 21% 9%, #fffb 1px, transparent 2px),
+			radial-gradient(circle at 37% 80%, #fffc 1px, transparent 1.8px),
+			radial-gradient(circle at 74% 69%, #fffd 1.4px, transparent 2px),
+			radial-gradient(circle at 86% 22%, #fffb 1px, transparent 1.8px);
+		background-size: 269px var(--repeat);
+	}
+	.snowfall::after {
+		--repeat: 361px;
+		transform: skewY(4deg);
+		background:
+			radial-gradient(circle at 8% 47%, #fffd 1.6px, transparent 2.4px),
+			radial-gradient(circle at 52% 38%, #fff9 1.8px, transparent 2.8px),
+			radial-gradient(circle at 96% 90%, #fff9 2px, transparent 3px);
+		background-size: 349px var(--repeat);
 	}
 	.clouds {
 		opacity: .48;
@@ -238,6 +262,8 @@ const trees = [
 	.dish { transform-origin: 182px 65px; }
 
 	@media (prefers-reduced-motion: no-preference) {
+		.snowfall::before { animation: snowfall 23s linear infinite; }
+		.snowfall::after { animation: snowfall 14s linear infinite; }
 		.cloud {
 			left: 0;
 			animation: drift 94s linear -70s infinite;
@@ -246,14 +272,13 @@ const trees = [
 		.cloud:nth-child(3) { left: 0; animation-duration: 152s; animation-delay: -46s; }
 		:global(html[data-theme='dark']) .cloud { animation-play-state: paused; }
 		:global(html[data-theme='dark']) .meteor { animation: shooting-star 26s linear 3s infinite; }
-		.orbiter {
-			left: 0;
-			animation: orbit 100s linear -29s infinite;
-		}
 		.ripples path { animation: shimmer 5s ease-in-out infinite alternate; }
 		.ripples path:nth-child(2) { animation-duration: 7s; animation-delay: -6s; }
 		.ripples path:nth-child(3) { animation-duration: 3.5s; animation-delay: -2s; }
 		.dish { animation: track 32s ease-in-out infinite; }
+	}
+	@keyframes snowfall {
+		to { translate: 0 var(--repeat); }
 	}
 	@keyframes drift {
 		from { transform: translateX(-100%); }
@@ -264,13 +289,6 @@ const trees = [
 		1% { opacity: .9; transform: translateX(70%) scaleX(.8); }
 		3.5%, 100% { opacity: 0; transform: translateX(260%) scaleX(.15); }
 	}
-	@keyframes orbit {
-		0% { transform: translate(-100%, 12vh) rotate(-12deg); }
-		25% { transform: translate(20vw, 3vh) rotate(5deg); }
-		50% { transform: translate(45vw, 0) rotate(23deg); }
-		75% { transform: translate(72vw, 3vh) rotate(41deg); }
-		100% { transform: translate(100vw, 12vh) rotate(58deg); }
-	}
 	@keyframes shimmer {
 		from { opacity: .28; transform: translateX(-9px); }
 		to { opacity: 1; transform: translateX(9px); }
@@ -280,7 +298,7 @@ const trees = [
 		25%, 46% { rotate: 18deg; }
 		56%, 80% { rotate: -9deg; }
 	}
-	.facility { width: clamp(100px, 16vw, 258px); }
+	.facility { position: absolute; height: auto; width: clamp(100px, 16vw, 258px); }
 	.launch-site { left: 12%; bottom: 17%; }
 	.launch-site > svg { width: 100%; }
 	.rocket { position: absolute; inset: 0; overflow: visible; transform-origin: 43% 84%; }
@@ -323,7 +341,7 @@ const trees = [
 		100% { opacity: 0; transform: scale(1.7, 1.3); }
 	}
 	.ground-station { right: 9%; bottom: 16%; }
-	:is(.facility, .orbiter) :is(path, g, circle) { transition: fill 1.4s ease, stroke 1.4s ease; }
+	.facility :is(path, g, circle) { transition: fill 1.4s ease, stroke 1.4s ease; }
 	.night-sky, .stars { position: absolute; inset: 0; opacity: 0; }
 	.night-sky {
 		background: linear-gradient(164deg, #101c37, #25395a 48%, #72667f 73%, #ae8393);
@@ -375,11 +393,14 @@ const trees = [
 		bottom: 0;
 		left: 50%;
 		transform: translateX(-50%);
-		width: max(100%, 760px);
+		width: 100%;
 		height: 47%;
 	}
 	.terrain path, .terrain g { transition: fill 1.4s ease, stroke 1.4s ease; }
 	.terrain stop { transition: stop-color 1.4s ease; }
+	@media (orientation: portrait) {
+		#alpine-fir { transform: scale(1.6, .75); }
+	}
 	@media (max-width: 600px) {
 		.sun { left: 6%; top: 24%; }
 		.moon { right: 7%; top: 19%; }

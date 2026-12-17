@@ -1,0 +1,113 @@
+<svg class="sleigh" viewBox="0 0 266 80" aria-hidden="true" focusable="false">
+	<defs>
+		<g id="reindeer">
+			<!-- Antlers, far legs and tail -->
+			<g fill="none" stroke="var(--antlers)" stroke-width="2.6" stroke-linecap="round">
+				<path d="M47 20Q35 16 32 4M39 15 30 12M37 12 38 3M49 19Q42 10 47 2M45 10 52 5" />
+			</g>
+			<path fill="#613833" d="M17 33 11 44 14 53 10 54 6 43 9 32ZM35 33 49 39 55 48 52 50 46 43 32 41Z" />
+			<path fill="#fff1d2" d="M11 31Q1 32 1 21Q10 22 11 31" />
+			<!-- The near legs stretch out in a leap. -->
+			<path fill="#985234" d="M9 29Q14 23 25 26Q35 29 40 20L34 16Q40 14 44 18Q51 14 55 21L63 22Q64 29 53 29L48 28Q45 41 36 42L24 40 14 38 9 45 0 48 -1 44 6 40Z" />
+			<path fill="#b96e3e" d="M9 29Q14 23 25 26Q35 29 40 20L46 23Q44 35 35 37L24 35Q18 32 14 38L7 41Z" />
+			<path fill="#ffe5bf" d="M48 27 53 29 49 37 47 35 43 41 40 37Z" />
+			<path fill="#a65c38" d="M35 36 49 32 61 39 59 42 48 38 36 42Z" />
+			<path fill="#412b30" d="M-1 44H3L4 47 -1 49ZM10 51 14 50 15 54 11 55ZM58 37 62 39 60 43 56 41ZM50 47 54 45 57 49 53 51Z" />
+			<circle cx="51" cy="22" r="1.5" fill="#281d22" />
+			<circle cx="63" cy="23" r="2.7" fill="#412b30" />
+			<path stroke="#b62932" stroke-width="4" d="M37 24 48 31" />
+			<circle cx="45" cy="33" r="2.8" fill="#ffd26a" />
+		</g>
+	</defs>
+
+	<!-- Reins -->
+	<path fill="none" stroke="var(--reins)" stroke-width="1.7" d="M85 40Q123 56 159 38Q198 48 234 31M86 41Q122 68 159 38Q202 60 234 31" />
+	<use href="#reindeer" x="118" y="12" />
+	<use href="#reindeer" x="193" y="5" />
+	<circle class="nose" cx="256" cy="28" r="3.6" fill="#ff3933" />
+
+	<!-- Presents behind Santa -->
+	<g transform="rotate(-14 34 46)">
+		<rect x="17" y="26" width="25" height="23" rx="2" fill="#18705b" />
+		<path stroke="#ffd274" stroke-width="4" d="M29 26V49M17 33H42" />
+		<path fill="none" stroke="#ffd274" stroke-width="2.6" d="M29 26C11 24 22 11 29 26 33 10 48 22 29 26Z" />
+	</g>
+	<path fill="#eda740" d="M35 33H55V52H35Z" />
+	<path stroke="#af2637" stroke-width="3" d="M43 33V52" />
+
+	<!-- Coat, hat, face and beard -->
+	<path fill="#ba2034" d="M42 54Q40 30 58 26Q74 28 76 52L85 59H47Z" />
+	<path fill="#fff9e9" d="M51 18Q44 24 50 33L59 32 65 19Z" />
+	<circle cx="62" cy="23" r="10" fill="#f3ae81" />
+	<path fill="#dc303b" d="M50 19 43 14 34 17Q44 -4 60 6Q66 9 70 17Z" />
+	<g fill="#fffaf0">
+		<circle cx="34" cy="17" r="4.6" />
+		<path d="M49 14Q60 10 71 15Q75 20 69 21Q61 17 50 21Q45 20 49 14Z" />
+		<path d="M54 23Q59 29 64 26L74 26Q79 36 68 43Q54 39 54 23Z" />
+	</g>
+	<circle cx="66" cy="22" r="1.4" fill="#38272d" />
+	<circle cx="72" cy="25" r="3" fill="#ee956f" />
+	<path fill="none" stroke="#e4353e" stroke-width="10" stroke-linecap="round" d="M54 38Q65 51 81 42" />
+	<circle cx="85" cy="40" r="5.3" fill="#216556" />
+	<path stroke="#fff9e9" stroke-width="6" d="M77 37 82 48" />
+
+	<!-- Gold runners and curled prow -->
+	<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+		<path stroke="#ad642d" stroke-width="4" d="M38 61 33 71M81 61 86 71" />
+		<path stroke="#f4b64d" stroke-width="3.5" d="M16 71H94C113 71 115 56 105 59" />
+		<path fill="#aa1930" stroke="#ffc65b" stroke-width="3" d="M7 34Q22 32 33 45Q45 54 79 51Q92 51 94 43Q95 37 102 40Q99 64 80 65H41Q22 65 17 46Z" />
+		<path stroke="#e63942" stroke-width="5" d="M22 44Q31 60 48 59H78" />
+	</g>
+	<path fill="#ffe193" d="M54 50 57 56 64 58 57 60 54 66 51 60 44 58 51 56Z" />
+</svg>
+
+<style>
+	.sleigh {
+		--antlers: #623c32;
+		--reins: #91522f;
+		--altitude: min(5vh, 3vw);
+		--distance-scale: .68;
+		position: absolute;
+		width: clamp(150px, 17vw, 248px);
+		top: 3.5rem;
+		left: 10%;
+		transform: translateY(var(--altitude)) rotate(-7deg);
+	}
+	:global(html[data-theme='dark']) .sleigh {
+		--antlers: #edbe8b;
+		--reins: #edb262;
+	}
+	.nose { filter: drop-shadow(0 0 4px #ff4338); }
+
+	@media (max-width: 1050px) {
+		.sleigh { --distance-scale: .9; }
+	}
+	@media (max-width: 600px) {
+		.sleigh { left: 4%; }
+	}
+	@media (max-width: 600px) and (max-height: 550px) {
+		.sleigh {
+			--distance-scale: .78;
+			width: 110px;
+			top: 2.35rem;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.sleigh {
+			left: 0;
+			animation: fly 55s linear -12s infinite;
+		}
+	}
+	@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+		.sleigh { animation-delay: -18s; }
+	}
+	/* Keep the middle of the flight between the navigation and the portrait. */
+	@keyframes fly {
+		0% { transform: translate(-100%, 14vh) rotate(-12deg) scale(1); }
+		25% { transform: translate(calc(25vw - 75%), var(--altitude)) rotate(-8deg) scale(1); }
+		40% { transform: translate(calc(40vw - 60%), calc(1.65rem - 50%)) rotate(0deg) scale(var(--distance-scale)); }
+		60% { transform: translate(calc(60vw - 40%), calc(1.65rem - 50%)) rotate(0deg) scale(var(--distance-scale)); }
+		75% { transform: translate(calc(75vw - 25%), var(--altitude)) rotate(8deg) scale(1); }
+		100% { transform: translate(100vw, 14vh) rotate(12deg) scale(1); }
+	}
+</style>
