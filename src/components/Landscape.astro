@@ -309,13 +309,16 @@ const trees = [
 		width: max(44px, 20%);
 		height: 78%;
 		transform: translateX(-50%);
-		border-radius: 40%;
+		/* Show keyboard focus on the rocket itself, not the invisible hit area. */
+		outline: none;
 		pointer-events: auto;
 		cursor: pointer;
 	}
-	.launch-button:focus-visible { outline: 2px solid var(--frame); outline-offset: 3px; }
-	.launch-site:not([data-launching]):has(.launch-button:is(:hover, :focus-visible)) .rocket {
+	.launch-site:not([data-launching]):has(.launch-button:hover) .rocket {
 		filter: drop-shadow(0 0 3px var(--lamp));
+	}
+	.launch-site:not([data-launching]):has(.launch-button:focus-visible) .rocket {
+		filter: drop-shadow(0 0 2px var(--frame)) drop-shadow(0 0 5px var(--lamp));
 	}
 	.launch-smoke, .exhaust { opacity: 0; }
 	.launch-smoke { transform-origin: 102px 144px; }
